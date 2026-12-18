@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Menentukan versi HTML modern sehingga browser menggunakan standar HTML5. -->
+<html lang="en">
+  <!-- <head> berisi pengaturan yang tidak langsung ditampilkan sebagai isi halaman. -->
+  <head>
+    <!-- charset="utf-8" memastikan karakter seperti ©, ’, atau huruf lain tampil dengan benar. -->
+    <meta charset="utf-8">
+
+    <!-- viewport membuat layout mengikuti lebar layar perangkat; ini penting untuk tampilan responsif. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- description dipakai mesin pencari sebagai ringkasan singkat halaman. -->
+    <meta name="description" content="An example landing page built with HTML and CSS.">
+
+    <!-- <title> mengatur teks yang tampil pada tab/judul browser. -->
+    <title>Awesome Website</title>
+
+    <!-- preconnect mempercepat koneksi awal ke server Google Fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- link berikut memuat berbagai ketebalan dan gaya font Roboto dari Google Fonts. -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,700;0,900;1,300&display=swap" rel="stylesheet">
+
+    <!-- Menghubungkan file HTML dengan file CSS yang mengatur tampilan. -->
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <!-- <body> membungkus seluruh konten yang terlihat atau dapat diakses pengguna. -->
+  <body>
+    <!-- <header> berisi bagian pembuka halaman: navigasi dan area hero. -->
+    <header class="site-header">
+      <!-- <nav> menunjukkan area navigasi utama. aria-label memberi label yang dibaca pembaca layar. -->
+      <nav class="navigation container" aria-label="Main navigation">
+        <!-- <a> membuat tautan. href="#" berarti kembali ke atas halaman; class digunakan CSS. -->
+        <a class="logo" href="#">Header Logo</a>
+
+        <!-- <ul> adalah daftar tak bernomor; <li> adalah satu butir daftar. -->
+        <ul class="nav-links">
+          <!-- href="#information" membuat browser menggulir ke elemen dengan id="information". -->
+          <li><a href="#information">Header link one</a></li>
+          <li><a href="#quote">Header link two</a></li>
+          <li><a href="#call-to-action">Header link three</a></li>
+        </ul>
+      </nav>
+
+      <!-- <section> membentuk bagian utama pembuka. aria-labelledby menghubungkannya dengan judul hero. -->
+      <section class="hero container" aria-labelledby="hero-title">
+        <!-- <div> adalah wadah kelompok konten teks yang tidak memiliki makna khusus. -->
+        <div class="hero-copy">
+          <!-- <h1> adalah judul paling utama halaman, idealnya hanya satu pada satu halaman. -->
+          <h1 id="hero-title">This website is awesome</h1>
+
+          <!-- <p> mewakili satu paragraf teks. -->
+          <p>This website has some subtext that goes here under the main title. It’s a smaller font and the color is lower contrast.</p>
+
+          <!-- class memberi dua identitas tampilan: tombol umum dan tombol utama berwarna biru. -->
+          <a class="button button-primary" href="#call-to-action">Sign up</a>
+        </div>
+
+        <!-- role="img" dan aria-label membuat area placeholder dikenali sebagai gambar oleh teknologi aksesibilitas. -->
+        <div class="hero-image" role="img" aria-label="Placeholder for an image">
+          <span>This is a placeholder for an image</span>
+        </div>
+      </section>
+    </header>
+
+    <!-- <main> membungkus isi utama halaman dan membantu struktur serta pembaca layar. -->
+    <main>
+      <!-- Bagian informasi memiliki id untuk tujuan navigasi tautan dan judul yang dilabelkan. -->
+      <section class="information" id="information" aria-labelledby="information-title">
+        <!-- container membatasi lebar konten agar tidak terlalu melebar di layar besar. -->
+        <div class="container">
+          <!-- <h2> adalah judul tingkat kedua untuk bagian ini. -->
+          <h2 id="information-title">Some random information.</h2>
+
+          <!-- grid berisi kumpulan kartu informasi yang disusun menjadi beberapa kolom. -->
+          <div class="information-grid">
+            <!-- <article> mewakili satu kartu informasi yang berdiri sendiri. -->
+            <article class="information-item">
+              <!-- aria-hidden="true" menyembunyikan kotak dekoratif ini dari pembaca layar. -->
+              <div class="illustration" aria-hidden="true"></div>
+              <p>this is some subtext under an illustration or image</p>
+            </article>
+            <article class="information-item">
+              <div class="illustration" aria-hidden="true"></div>
+              <p>this is some subtext under an illustration or image</p>
+            </article>
+            <article class="information-item">
+              <div class="illustration" aria-hidden="true"></div>
+              <p>this is some subtext under an illustration or image</p>
+            </article>
+            <article class="information-item">
+              <div class="illustration" aria-hidden="true"></div>
+              <p>this is some subtext under an illustration or image</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian kutipan diberi id agar dapat dituju oleh menu navigasi. -->
+      <section class="quote-section" id="quote" aria-label="Testimonial">
+        <!-- <figure> membungkus kutipan beserta keterangan sumbernya. -->
+        <figure class="quote container">
+          <!-- <blockquote> menandai teks kutipan atau testimonial yang dikutip panjang. -->
+          <blockquote>
+            This is an inspiring quote, or a testimonial from a customer. Maybe it’s just filling up space, or maybe people will actually read it. Who knows? All I know is that it looks nice.
+          </blockquote>
+
+          <!-- <figcaption> memberi keterangan atau identitas pembuat kutipan. -->
+          <figcaption>-Thor, God of Thunder</figcaption>
+        </figure>
+      </section>
+
+      <!-- Bagian ajakan bertindak (call to action) mendorong pengguna melakukan tindakan. -->
+      <section class="call-to-action container" id="call-to-action" aria-label="Sign up">
+        <div class="callout-copy">
+          <h2>Call to action! It’s time!</h2>
+          <p>Sign up for our product by clicking that button right over there!</p>
+        </div>
+
+        <!-- mailto: membuka aplikasi email pengguna dengan alamat penerima yang sudah diisi. -->
+        <a class="button button-outline" href="mailto:hello@example.com">Sign up</a>
+      </section>
+    </main>
+
+    <!-- <footer> berisi informasi akhir halaman, seperti hak cipta atau catatan penutup. -->
+    <footer class="site-footer">
+      <p>Copyright © The Odin Project 2021</p>
+    </footer>
+  </body>
+</html>

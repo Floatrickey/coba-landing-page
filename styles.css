@@ -1,0 +1,393 @@
+:root {
+  /* :root adalah elemen paling atas halaman. Variabel di sini dapat dipakai di seluruh CSS. */
+  font-family: "Roboto", sans-serif;
+  /* Mengatur font baku seluruh halaman; browser memakai font Roboto lalu sans-serif sebagai cadangan. */
+  color: #1f2937;
+  /* Warna teks dasar. */
+  background: #fff;
+  /* Warna latar dasar halaman. */
+  font-synthesis: none;
+  /* Mencegah browser membuat bentuk tebal/miring sendiri jika font aslinya tidak tersedia. */
+  text-rendering: optimizeLegibility;
+  /* Mengoptimalkan bentuk huruf agar mudah dibaca. */
+  -webkit-font-smoothing: antialiased;
+  /* Membuat teks terlihat lebih halus pada browser berbasis WebKit. */
+
+  /* Variabel warna memudahkan penggunaan dan perubahan tema. */
+  --dark: #1f2937;
+  --light: #f9faf8;
+  --muted: #e5e7eb;
+  --blue: #3882f6;
+}
+
+/* Selektor universal * menerapkan aturan pada semua elemen. */
+* {
+  box-sizing: border-box;
+  /* border-box menghitung padding dan border ke dalam lebar/tinggi elemen. */
+}
+
+/* Mengatur area dasar halaman. */
+body {
+  margin: 0;
+  /* Menghilangkan margin bawaan browser agar layout menempel rapi ke tepi layar. */
+}
+
+/* Mengubah tampilan tautan bawaan. */
+a {
+  color: inherit;
+  /* Tautan mewarisi warna dari elemen induknya. */
+  text-decoration: none;
+  /* Menghilangkan garis bawah bawaan tautan. */
+}
+
+/* container membatasi lebar konten dan menempatkannya di tengah. */
+.container {
+  width: min(100% - 48px, 1092px);
+  /* Lebar adalah minimum antara sisa ruang layar dan 1092 piksel. */
+  margin-inline: auto;
+  /* margin-inline auto otomatis menengahkan elemen secara horizontal. */
+}
+
+/* Header dan footer sama-sama memakai tema gelap. */
+.site-header,
+.site-footer {
+  background: var(--dark);
+  /* Mengambil warna gelap dari variabel --dark. */
+  color: var(--light);
+  /* Menggunakan warna terang sebagai warna teks. */
+}
+
+/* navigation menyusun logo dan menu pada satu baris. */
+.navigation {
+  min-height: 64px;
+  /* Tinggi minimum navigasi adalah 64 piksel. */
+  display: flex;
+  /* Flexbox menyusun anak elemen secara fleksibel dalam satu arah. */
+  align-items: center;
+  /* Menengahkan elemen secara vertikal. */
+  justify-content: space-between;
+  /* Logo di kiri, menu di kanan; ruang tersisa dibagi di antara keduanya. */
+  gap: 24px;
+  /* Jarak minimum antara elemen fleksibel adalah 24 piksel. */
+}
+
+.logo {
+  color: var(--light);
+  font-size: 24px;
+  /* Ukuran tulisan logo. */
+  font-weight: 700;
+  /* Ketebalan font 700 berarti tebal. */
+}
+
+/* nav-links mengubah daftar bawaan menjadi menu horizontal. */
+.nav-links {
+  display: flex;
+  gap: 28px;
+  /* Jarak antar tautan menu. */
+  margin: 0;
+  /* Menghapus margin bawaan daftar. */
+  padding: 0;
+  /* Menghapus padding bawaan daftar. */
+  list-style: none;
+  /* Menghapus bullet atau titik bawaan pada daftar. */
+}
+
+/* Dua jenis teks menggunakan warna dan ukuran yang sama. */
+.nav-links a,
+.hero-copy p {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* hero menyusun teks dan gambar placeholder menjadi dua kolom. */
+.hero {
+  min-height: 330px;
+  display: grid;
+  /* Grid mengatur tata letak dua dimensi. */
+  grid-template-columns: 1fr 1fr;
+  /* Membuat dua kolom dengan lebar sama. */
+  align-items: center;
+  gap: 48px;
+  /* Jarak antar kolom. */
+  padding-block: 36px 64px;
+  /* Padding atas 36 piksel dan bawah 64 piksel. */
+}
+
+.hero-copy h1 {
+  max-width: 470px;
+  /* Lebar teks dibatasi agar tidak terlalu panjang. */
+  margin: 0 0 8px;
+  /* Menghapus margin atas/kanan/kiri dan memberi jarak bawah 8 piksel. */
+  color: var(--light);
+  font-size: 48px;
+  font-weight: 900;
+  /* Font sangat tebal. */
+  line-height: 1.05;
+  /* Jarak antarbaris dibuat rapat. */
+}
+
+.hero-copy p {
+  max-width: 470px;
+  margin: 0 0 16px;
+  line-height: 1.25;
+  /* Jarak antarbaris paragraf. */
+}
+
+/* .button adalah gaya dasar untuk semua tombol tautan. */
+.button {
+  display: inline-flex;
+  /* Elemen sebaris namun tetap mendukung pengaturan flex. */
+  min-width: 110px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  /* Membuat sudut tombol melengkung. */
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Modifikasi khusus untuk tombol utama berwarna biru. */
+.button-primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.hero-image {
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+  /* Menengahkan teks ke tengah baik secara horizontal maupun vertikal. */
+  background: #6d747d;
+  color: var(--light);
+  text-align: center;
+  padding: 24px;
+}
+
+.information {
+  min-height: 360px;
+  padding: 44px 0 68px;
+  text-align: center;
+  /* Menengahkan teks di dalam bagian informasi. */
+}
+
+.information h2 {
+  margin: 0 0 38px;
+  color: var(--dark);
+  font-size: 36px;
+  font-weight: 900;
+}
+
+/* information-grid membuat empat kartu dalam satu baris pada layar besar. */
+.information-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* repeat membuat empat kolom yang lebarnya sama. */
+  gap: 32px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.information-item {
+  color: #4b5563;
+  /* Warna teks kartu. */
+}
+
+.illustration {
+  aspect-ratio: 1;
+  /* Tinggi selalu mengikuti lebar sehingga kotak tetap persegi. */
+  border: 3px solid var(--blue);
+  /* Garis biru selebar 3 piksel mengelilingi kotak. */
+  border-radius: 14px;
+  /* Membulatkan sudut kotak ilustrasi. */
+}
+
+.information-item p {
+  max-width: 180px;
+  margin: 10px auto 0;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.quote-section {
+  background: var(--muted);
+  padding: 96px 0;
+  /* Ruang atas dan bawah antara kutipan dan tepi bagian. */
+}
+
+.quote {
+  max-width: 670px;
+  margin-inline: auto;
+  /* Menengahkan keseluruhan kutipan. */
+}
+
+.quote blockquote {
+  margin: 0;
+  /* Menghapus margin bawaan browser pada kutipan. */
+  color: var(--dark);
+  font-size: 36px;
+  font-style: italic;
+  /* Membuat kutipan miring. */
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.quote figcaption {
+  margin-top: 6px;
+  text-align: right;
+  /* Menempatkan nama sumber kutipan di sebelah kanan. */
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.call-to-action {
+  min-height: 230px;
+  display: flex;
+  /* Flexbox menaruh teks dan tombol pada satu baris. */
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  /* Menjadikan elemen acuan posisi untuk pseudo-element ::before. */
+  isolation: isolate;
+  /* Membuat lapisan pseudo-element tetap terpisah dari elemen lain. */
+  margin-block: 52px;
+  /* Jarak atas dan bawah bagian ajakan. */
+  padding: 32px 64px;
+  /* Jarak isi dari tepi kiri, kanan, atas, dan bawah. */
+}
+
+.callout-copy {
+  padding-left: 32px;
+  /* Menggeser kumpulan teks ke kanan dari tepi biru. */
+}
+
+.callout-copy h2,
+.callout-copy p {
+  margin: 0;
+  color: #fff;
+}
+
+.callout-copy h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.callout-copy p {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+/* ::before membuat latar biru berbentuk kotak melengkung tanpa elemen HTML tambahan. */
+.call-to-action::before {
+  position: absolute;
+  /* Elemen semu diposisikan relatif terhadap .call-to-action. */
+  z-index: -1;
+  /* Menempatkan latar di belakang isi teks dan tombol. */
+  inset: 0;
+  /* inset: 0 membuat pseudo-element memenuhi seluruh area induknya. */
+  border-radius: 6px;
+  background: var(--blue);
+  content: "";
+  /* content wajib ada agar pseudo-element ::before ditampilkan. */
+}
+
+.button-outline {
+  min-width: 110px;
+  min-height: 38px;
+  border: 2px solid #fff;
+  /* Garis tepi putih selebar 2 piksel. */
+  color: #fff;
+}
+
+.site-footer {
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+  /* Menengahkan teks footer secara horizontal dan vertikal. */
+  padding: 16px 24px;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Media query mengubah tampilan ketika lebar layar maksimum 680 piksel. */
+@media (max-width: 680px) {
+  .container {
+    width: min(100% - 36px, 1092px);
+    /* Memberi ruang tepi lebih kecil pada layar ponsel. */
+  }
+
+  .navigation {
+    align-items: flex-start;
+    flex-direction: column;
+    /* Menumpuk logo dan menu dari atas ke bawah pada layar kecil. */
+    padding-block: 18px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    /* Tautan dapat pindah ke baris baru jika tidak muat. */
+    gap: 12px 20px;
+  }
+
+  .nav-links a,
+  .hero-copy p {
+    font-size: 16px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    /* Mengubah hero dari dua kolom menjadi satu kolom. */
+    gap: 28px;
+    padding-block: 36px 48px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(38px, 10vw, 48px);
+    /* Ukuran judul berubah mengikuti layar, tetapi dibatasi antara 38 dan 48 piksel. */
+  }
+
+  .hero-image {
+    min-height: 190px;
+  }
+
+  .information {
+    padding-block: 40px 48px;
+  }
+
+  .information h2 {
+    margin-bottom: 28px;
+    font-size: 30px;
+  }
+
+  .information-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Pada layar kecil, kartu disusun dua kolom. */
+    gap: 28px 20px;
+    max-width: 420px;
+  }
+
+  .quote-section {
+    padding-block: 64px;
+  }
+
+  .quote blockquote {
+    font-size: clamp(26px, 7vw, 36px);
+  }
+
+  .call-to-action {
+    align-items: flex-start;
+    flex-direction: column;
+    /* Menumpuk teks dan tombol pada layar ponsel. */
+    margin-block: 36px;
+    padding: 28px;
+  }
+
+  .callout-copy {
+    padding-left: 0;
+  }
+}
